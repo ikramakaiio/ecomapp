@@ -1,0 +1,39 @@
+<div class="products-container">
+  <div class="products-header">
+    <h1>Factures du client #{{customerId}}</h1>
+    <p class="subtitle">Historique des commandes</p>
+  </div>
+
+  <div class="products-table-container">
+    <table class="table products-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Date de Facturation</th>
+          <th>Customer ID</th>
+          <th style="text-align: center;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (b of bills; track b.id) {
+        <tr>
+          <td class="id-column">{{ b.id }}</td>
+          <td class="name-column">{{ b.billingDate | date:'medium' }}</td>
+          <td>{{ b.customerId }}</td>
+          <td style="text-align: center;">
+            <button class="btn-action" (click)="getBillDetails(b)">
+              <i class="bi bi-eye"></i> Détails
+            </button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (!bills || bills.length === 0) {
+  <div class="empty-message">
+    <p>Aucune facture trouvée pour ce client.</p>
+  </div>
+  }
+</div>

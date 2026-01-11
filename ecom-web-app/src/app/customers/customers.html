@@ -1,0 +1,39 @@
+<div class="products-container">
+  <div class="products-header">
+    <h1>Liste des Clients</h1>
+    <p class="subtitle">Gestion des clients</p>
+  </div>
+
+  <div class="products-table-container">
+    <table class="table products-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th style="text-align: center;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (c of customers; track c.id) {
+        <tr>
+          <td class="id-column">{{ c.id }}</td>
+          <td class="name-column">{{ c.name }}</td>
+          <td class="email-column">{{ c.email }}</td>
+          <td style="text-align: center;">
+            <button class="btn-action" (click)="getBills(c)">
+              <i class="bi bi-receipt"></i> Factures
+            </button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (!customers || customers.length === 0) {
+  <div class="empty-message">
+    <p>Aucun client trouvé.</p>
+  </div>
+  }
+</div>
